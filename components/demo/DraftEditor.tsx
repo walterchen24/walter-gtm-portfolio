@@ -35,9 +35,16 @@ type DraftEditorProps = {
  * feedback on every keystroke, and a rewrite action that calls the demo's
  * model-backed API route (falling back to the seeded draft on failure).
  */
+const STUB_MESSAGES = {
+  sequence:
+    "Stubbed connection. In production this enrolls the contact in an outreach sequence, and only after advisor approval and the seller's exclusion review.",
+  crm: "Stubbed connection. In production this writes the draft and buyer activity to the CRM.",
+} as const;
+
 export default function DraftEditor({ buyer, draft, onChange }: DraftEditorProps) {
   const [rewriteStatus, setRewriteStatus] = useState<RewriteStatus>("idle");
   const [rewriteNote, setRewriteNote] = useState<string | null>(null);
+  const [stubNote, setStubNote] = useState<string | null>(null);
 
   const subjectId = useId();
   const bodyId = useId();
@@ -150,7 +157,7 @@ export default function DraftEditor({ buyer, draft, onChange }: DraftEditorProps
               {flags.map((flag, index) => (
                 <li key={`${flag.rule}-${index}`} className="text-sm text-ink">
                   <span aria-hidden="true">&#9888; </span>
-                  {flag.rule} — matched: &quot;{flag.match}&quot;
+                  {flag.rule}. Matched: &quot;{flag.match}&quot;
                 </li>
               ))}
             </ul>
@@ -187,6 +194,28 @@ export default function DraftEditor({ buyer, draft, onChange }: DraftEditorProps
       <p className="text-xs text-ink-muted">
         Rewrite calls a live model with the same guardrails and falls back to the seeded draft.
       </p>
+
+      <div className="border-t border-line pt-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setStubNote(STUB_MESSAGES.sequence)}
+            className="rounded border border-line px-3 py-1.5 text-sm font-medium text-ink motion-safe:transition-colors hover:border-accent"
+          >
+            Add to Sequence
+          </button>
+          <button
+            type="button"
+            onClick={() => setStubNote(STUB_MESSAGES.crm)}
+            className="rounded border border-line px-3 py-1.5 text-sm font-medium text-ink motion-safe:transition-colors hover:border-accent"
+          >
+            Sync to CRM
+          </button>
+        </div>
+        <p role="status" aria-live="polite" className="mt-2 text-sm text-ink-muted">
+          {stubNote}
+        </p>
+      </div>
     </div>
   );
 }
