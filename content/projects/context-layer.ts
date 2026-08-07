@@ -2,7 +2,7 @@ import type { CaseStudy } from "@/lib/types";
 
 export const contextLayer: CaseStudy = {
   slug: "context-layer",
-  title: "User Context Layer",
+  title: "Deal Context Layer",
   cardProblem:
     "Deal context lived in call recordings, email threads, CRM notes, and platform events, and answering a simple question meant digging through all of them.",
   cardSystem:
