@@ -123,8 +123,6 @@ export const contextLayer: CaseStudy = {
       "The layer answers grounded questions with inline citations, over a corpus spanning calls, email, CRM history, and platform records. Advisors can ask what happened on a deal and see exactly which interaction each claim comes from. It proved itself as a single-operator pilot on three live deals and has since moved into production, with 6 context and intelligence channels connected and 10+ cross-functional AI workflows supported.",
       "The other durable outcome is architectural: extraction has already been fully re-run under an improved taxonomy without re-ingesting anything, which is precisely the property the raw tier was built to provide.",
     ],
-    maturityNote:
-      "The evidence on this page comes from the system's pilot phase, described exactly as it ran: a single-operator deployment on live deals. The layer has since moved into production. A related pre-call briefing workflow, which consumes the same kind of context, is a separate system that has also run in live operational use.",
   },
   reflection: {
     heading: "What this taught me",

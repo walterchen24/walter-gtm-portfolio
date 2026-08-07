@@ -49,9 +49,3 @@ environment variables.
 
 The site deploys to Vercel with framework auto-detection and no custom
 configuration.
-
-## Disclosure
-
-The systems described in the case studies were designed, directed, tested, and
-verified by Walter Chen, with AI-assisted development used for implementation.
-This site itself was built the same way.

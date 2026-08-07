@@ -100,14 +100,6 @@ export default function CaseStudyLayout({
           Outcome
         </h2>
         <ProseParagraphs paragraphs={study.outcome.paragraphs} />
-        {study.outcome.maturityNote && (
-          <aside className="mt-6 max-w-[68ch] border border-line bg-accent-soft px-5 py-4">
-            <p className="text-xs font-medium uppercase tracking-wide text-ink-muted">
-              A note on evidence
-            </p>
-            <p className="mt-2 text-ink">{study.outcome.maturityNote}</p>
-          </aside>
-        )}
       </section>
 
       <section aria-labelledby="reflection-heading" className="mt-16">

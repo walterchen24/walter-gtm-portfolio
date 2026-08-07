@@ -53,7 +53,6 @@ export type CaseStudy = {
   reliability: string[];
   outcome: {
     paragraphs: string[];
-    maturityNote?: string;
   };
   reflection: {
     heading: "What I would improve next" | "What this taught me";
