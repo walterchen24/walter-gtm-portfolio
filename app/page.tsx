@@ -1,5 +1,4 @@
 import Link from "next/link";
-import MaturityLabel from "@/components/ui/MaturityLabel";
 import { caseStudies } from "@/content/projects";
 import type { CaseStudySlug } from "@/lib/types";
 
@@ -89,14 +88,13 @@ export default function Home() {
                   {metrics.map((metric) => (
                     <li
                       key={metric}
-                      className="text-sm font-medium tabular-nums text-ink"
+                      className="text-sm font-medium tabular-nums text-accent"
                     >
                       {metric}
                     </li>
                   ))}
                 </ul>
-                <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-2">
-                  <MaturityLabel maturity={study.maturity} />
+                <div className="mt-auto flex justify-end pt-2">
                   <span className="text-sm font-medium text-accent">
                     Case study <span aria-hidden="true">&rarr;</span>
                   </span>
