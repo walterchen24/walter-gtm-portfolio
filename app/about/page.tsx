@@ -35,41 +35,8 @@ const BUILDING_PRINCIPLES = [
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-5xl px-6 py-24 sm:py-32">
-      <h1 className="font-serif text-4xl text-ink sm:text-5xl">About</h1>
-      <div className="mt-8 max-w-[65ch] space-y-6 text-ink">
-        <p>
-          I&apos;m Walter Chen. I build AI-assisted operating systems around
-          the way revenue teams actually work: starting from the decision or
-          outcome, keeping human judgment where it carries consequences, and
-          building the data and reliability foundations a system needs to
-          improve over time.
-        </p>
-        <p>
-          For the past year I&apos;ve been doing this at Baton Market, an
-          AI-native marketplace for buying and selling small businesses. The
-          three case studies on this site come from that work: a
-          buyer-sourcing system that runs live sell-side campaigns, the
-          service that processes every inbound buyer lead, and a context
-          layer that grounds AI workflows in real deal history.
-        </p>
-        <p>
-          I&apos;m finishing my BBA at the University of Michigan&apos;s Ross
-          School of Business in August 2026.
-        </p>
-        <p>
-          I&apos;m not a traditional software engineer and I don&apos;t
-          present myself as one. I design the workflow, the architecture, the
-          business rules, and the tests, then direct AI-assisted
-          implementation and verify the result. The interesting problems in
-          my experience are rarely the code: they&apos;re deciding what
-          should be automated at all, where a human must stay in the loop,
-          and how a system learns from its own failures.
-        </p>
-      </div>
-      <section aria-labelledby="how-i-build-heading" className="mt-14">
-        <h2 id="how-i-build-heading" className="font-serif text-2xl text-ink">
-          How I build
-        </h2>
+      <h1 className="font-serif text-4xl text-ink sm:text-5xl">How I build</h1>
+      <section aria-label="Building principles" className="mt-2">
         <div className="mt-8 grid grid-cols-1 gap-x-12 gap-y-10 md:grid-cols-2">
           {BUILDING_PRINCIPLES.map((principle) => (
             <div key={principle.title}>

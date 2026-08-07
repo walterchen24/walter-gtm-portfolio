@@ -43,11 +43,6 @@ export default function Home() {
         <h1 className="font-serif text-4xl leading-tight text-ink sm:text-[2.75rem]">
           GTM systems built around real workflows.
         </h1>
-        <p className="mt-3 max-w-2xl text-base text-ink-muted sm:text-lg">
-          I design and direct systems that help revenue teams make better
-          decisions, remove repetitive work, and keep human judgment where it
-          matters.
-        </p>
         <div className="mt-6 flex flex-wrap items-center gap-4">
           <Link
             href="/prototype"
