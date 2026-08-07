@@ -1,8 +1,36 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "About",
 };
+
+const BUILDING_PRINCIPLES = [
+  {
+    title: "Start with the outcome",
+    body: "Scoring rules in the buyer system are revised from what buyers actually did, not what seemed sensible at design time. One planned optimization was rejected because the data showed it would cut buyers who reply.",
+    linkText: "See the scoring decisions",
+    href: "/work/strategic-buyer-system",
+  },
+  {
+    title: "Automate understood work",
+    body: "The inbound service standardized the workflow before any of it moved to code, and genuinely simple glue stayed in the no-code tools on purpose. Automation earned its place path by path.",
+    linkText: "See the migration story",
+    href: "/work/inbound-automation-service",
+  },
+  {
+    title: "Preserve consequential judgment",
+    body: "The buyer pipeline hard-stops for a human at every decision with real consequences, and the prototype on this site has no send button by design. A recommendation is not authorization.",
+    linkText: "Try the prototype",
+    href: "/prototype",
+  },
+  {
+    title: "Turn incidents into system improvements",
+    body: "Two permanently frozen records became the context layer's raw-preservation tier. An ambiguous timeout became verify-before-retry. Failures graduate into encoded rules, and the rule points back to the incident.",
+    linkText: "See the learning loops",
+    href: "/work/context-layer",
+  },
+];
 
 export default function AboutPage() {
   return (
@@ -38,7 +66,28 @@ export default function AboutPage() {
           and how a system learns from its own failures.
         </p>
       </div>
-      <div className="mt-10 flex max-w-[65ch] flex-wrap items-center gap-x-3 gap-y-2 text-sm text-ink-muted">
+      <section aria-labelledby="how-i-build-heading" className="mt-14">
+        <h2 id="how-i-build-heading" className="font-serif text-2xl text-ink">
+          How I build
+        </h2>
+        <div className="mt-8 grid grid-cols-1 gap-x-12 gap-y-10 md:grid-cols-2">
+          {BUILDING_PRINCIPLES.map((principle) => (
+            <div key={principle.title}>
+              <h3 className="font-serif text-xl text-ink">{principle.title}</h3>
+              <p className="mt-3 text-ink-muted">{principle.body}</p>
+              <Link
+                href={principle.href}
+                className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-accent"
+              >
+                {principle.linkText}
+                <span aria-hidden="true">&rarr;</span>
+              </Link>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <div className="mt-14 flex max-w-[65ch] flex-wrap items-center gap-x-3 gap-y-2 text-sm text-ink-muted">
         <a
           href="mailto:walterchen15@gmail.com"
           className="transition-colors hover:text-accent hover:underline hover:underline-offset-4"

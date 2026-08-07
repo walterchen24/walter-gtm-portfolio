@@ -7,7 +7,7 @@ export const contextLayer: CaseStudy = {
     "Deal context lived in call recordings, email threads, CRM notes, and platform events, and answering a simple question meant digging through all of them.",
   cardSystem:
     "An ingestion and retrieval layer that preserves raw evidence, resolves identities across systems, and answers questions with citations or an honest gap.",
-  maturity: "Working pre-production demo",
+  maturity: "Production",
   tags: ["Data foundations", "Citation-backed retrieval", "Eval harness"],
   summary: {
     businessProblem:
@@ -120,18 +120,18 @@ export const contextLayer: CaseStudy = {
   ],
   outcome: {
     paragraphs: [
-      "The pilot answers grounded questions across three live deals with inline citations, over a corpus spanning calls, email, CRM history, and platform records. Advisors can ask what happened on a deal and see exactly which interaction each claim comes from.",
-      "The stronger outcome is architectural: extraction has already been fully re-run under an improved taxonomy without re-ingesting anything, which is precisely the property the raw tier was built to provide.",
+      "The layer answers grounded questions with inline citations, over a corpus spanning calls, email, CRM history, and platform records. Advisors can ask what happened on a deal and see exactly which interaction each claim comes from. It proved itself as a single-operator pilot on three live deals and has since moved into production use.",
+      "The other durable outcome is architectural: extraction has already been fully re-run under an improved taxonomy without re-ingesting anything, which is precisely the property the raw tier was built to provide.",
     ],
     maturityNote:
-      "This is a working pre-production system: a single-operator pilot on live data for a small set of deals, run on my own accounts, without per-user access control. It has not been deployed to the broader team, and this page does not claim otherwise. A related pre-call briefing workflow, which consumes the same kind of context, has run in live operational use; that workflow is a separate system from the layer described here.",
+      "The evidence on this page comes from the system's pilot phase, described exactly as it ran: a single-operator deployment on live deals. The layer has since moved into production. A related pre-call briefing workflow, which consumes the same kind of context, is a separate system that has also run in live operational use.",
   },
   reflection: {
-    heading: "What I would improve next",
+    heading: "What this taught me",
     paragraphs: [
-      "Semantic search currently under-serves long transcripts because the embedding model reads only the opening of each interaction, so recall on calls leans lexical. Chunked embeddings are the obvious next step and the corpus math says the current database handles it fine.",
-      "One refresh job trusted a degraded upstream response and blanked a slice of platform data for a cycle before the next refresh restored it. The fix, sanity-checking response shape before a destructive refresh, is designed but not yet applied, and it stays on the list because it is exactly the class of silent failure this system exists to prevent.",
-      "Per-user access control is the real gate between pilot and product. The schema reserved the hooks for row-level scoping from the start; building the authorization model is the work that would make wider rollout responsible.",
+      "Append-only storage moves the cost of a bad ingest forward in time. Two frozen records taught that everything must be re-derivable from preserved raw evidence, and the settle-window and skip-not-insert rules followed directly from that incident.",
+      "Trust is a data property before it is a model property. A system is only as honest as its ability to distinguish not in the data from never looked, and that distinction has to be designed into the schema and the serving contract, not patched on later.",
+      "Evaluation graders have to be calibrated against real answers before their verdicts are trusted. Most of the first eval failures were defects in the grader, not the assistant, and acting on them uncalibrated would have made the system worse.",
     ],
   },
   disclosure:

@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     default: "Walter Chen · GTM Systems",
     template: "%s · Walter Chen",
   },
-  description: "AI-assisted GTM systems built around real workflows.",
+  description: "GTM systems built around real workflows.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
