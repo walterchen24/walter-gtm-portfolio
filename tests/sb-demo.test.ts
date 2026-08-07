@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   demoBuyers,
   type CategoryId,
-} from "@/data/prototype/sb-demo";
+} from "@/data/demo/sb-demo";
 import {
   defaultWeights,
   rankBuyers,
@@ -15,6 +15,13 @@ const ALL_CATEGORY_IDS: CategoryId[] = ["fit", "size", "geo", "history"];
 
 const ZERO_WEIGHTS: Weights = { fit: 0, size: 0, geo: 0, history: 0 };
 
+describe("defaultWeights", () => {
+  it("matches the percentage defaults, summing to 100", () => {
+    expect(defaultWeights).toEqual({ fit: 35, size: 25, geo: 15, history: 25 });
+    expect(Object.values(defaultWeights).reduce((sum, w) => sum + w, 0)).toBe(100);
+  });
+});
+
 describe("weightedScore", () => {
   it("is deterministic and within [0, 10] for every buyer at default weights", () => {
     for (const buyer of demoBuyers) {
@@ -24,6 +31,12 @@ describe("weightedScore", () => {
       expect(first).toBeGreaterThanOrEqual(0);
       expect(first).toBeLessThanOrEqual(10);
     }
+  });
+
+  it("scores Meridian Industrial Group at 8.65 under the default weights", () => {
+    const meridian = demoBuyers.find((buyer) => buyer.id === "meridian");
+    expect(meridian).toBeDefined();
+    expect(weightedScore(meridian!, defaultWeights)).toBeCloseTo(8.65, 2);
   });
 
   it("returns 0 for every buyer when all weights are zero", () => {
@@ -40,7 +53,7 @@ describe("rankBuyers", () => {
   });
 
   it("re-ranks Cascade Bearing & Drive above Meridian when only geography is weighted", () => {
-    const weights: Weights = { fit: 0, size: 0, geo: 10, history: 0 };
+    const weights: Weights = { fit: 0, size: 0, geo: 100, history: 0 };
     const ranked = rankBuyers(demoBuyers, weights);
     const cascadeIndex = ranked.findIndex((buyer) => buyer.id === "cascade");
     const meridianIndex = ranked.findIndex((buyer) => buyer.id === "meridian");

@@ -86,10 +86,10 @@ export default function Home() {
             );
           })}
           <Link
-            href="/prototype"
+            href="/demo"
             className="order-2 inline-flex items-center justify-center rounded bg-accent px-5 py-3 text-sm font-medium text-paper transition-opacity hover:opacity-90 md:col-start-1 md:row-start-6"
           >
-            Try the prototype
+            Try the demo
           </Link>
         </div>
       </section>

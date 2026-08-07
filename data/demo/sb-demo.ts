@@ -8,7 +8,7 @@ export type ScoringCategory = {
   id: CategoryId;
   label: string;
   description: string;
-  /** Recommended weight, 0-10. The user can adjust each one. */
+  /** Recommended weight as a percentage. The four defaults sum to 100. */
   defaultWeight: number;
 };
 
@@ -49,25 +49,25 @@ export const scoringCategories: ScoringCategory[] = [
     id: "fit",
     label: "Strategic fit",
     description: "How closely the buyer's model matches the shape of this deal",
-    defaultWeight: 8,
+    defaultWeight: 35,
   },
   {
     id: "size",
     label: "Size capacity",
     description: "Whether a deal this size is realistic for this buyer",
-    defaultWeight: 6,
+    defaultWeight: 25,
   },
   {
     id: "geo",
     label: "Geography",
     description: "Territory and service-area logic for combining operations",
-    defaultWeight: 4,
+    defaultWeight: 15,
   },
   {
     id: "history",
     label: "Acquisition history",
     description: "Demonstrated appetite and pattern of past acquisitions",
-    defaultWeight: 6,
+    defaultWeight: 25,
   },
 ];
 
@@ -123,8 +123,8 @@ export const demoBuyers: DemoBuyer[] = [
     emailDraft: {
       subject: "PNW industrial distributor, $5M revenue, retiring owner",
       body: [
-        "You've added four regional MRO distributors since 2023, so this may fit the thesis: a Pacific Northwest parts distributor doing about $5M revenue with strong repeat industrial accounts and an owner planning a full exit.",
-        "Two warehouse locations, in-house delivery, and a tenured team the owner wants retained. It would be a market entry rather than a tuck-in for you, which cuts both ways.",
+        "Given your recent add-on in regional MRO distribution, this may fit the thesis: a Pacific Northwest parts distributor doing about $5M revenue, with strong repeat industrial accounts and an owner planning a full exit.",
+        "Two warehouse locations with an in-house delivery fleet, and a tenured team the owner wants retained. It would be a market entry rather than a tuck-in for you, which cuts both ways.",
         "If the profile is interesting I can share an anonymous summary and timing.",
       ],
     },
@@ -149,7 +149,7 @@ export const demoBuyers: DemoBuyer[] = [
     emailDraft: {
       subject: "Neighboring territory, complementary line card",
       body: [
-        "A parts distributor in a bordering Pacific Northwest territory is preparing for an ownership transition. Around $5M revenue, 70% repeat industrial accounts, and a line card that complements power-transmission specialists.",
+        "A parts distributor in a bordering Pacific Northwest territory is preparing for an ownership transition. Around $5M revenue with 70% repeat industrial accounts, and a line card that complements power-transmission specialists.",
         "For a buyer with adjacent routes the delivery-density math is unusually clean.",
         "Open to a short call to see whether the geography works?",
       ],
@@ -175,7 +175,7 @@ export const demoBuyers: DemoBuyer[] = [
     emailDraft: {
       subject: "A faster route to the west side",
       body: [
-        "If the westward expansion on your site is still the plan, there may be a shortcut: a west-side MRO distributor with two warehouses, its own fleet, and about 400 active accounts is preparing for an owner exit.",
+        "If the westward expansion on your site is still the plan, there may be a shortcut: a west-side MRO distributor with two warehouses and its own delivery fleet, serving about 400 active accounts, is preparing for an owner exit.",
         "Roughly $5M revenue with a strong repeat base. Acquiring an operating branch network tends to beat greenfield on both speed and customer retention.",
         "Happy to share an anonymous profile if useful.",
       ],
@@ -279,7 +279,7 @@ export const demoBuyers: DemoBuyer[] = [
     emailDraft: {
       subject: "Southern neighbor considering an exit",
       body: [
-        "A larger MRO distributor in the territory just south of yours is preparing for an ownership transition. Around $5M revenue, two warehouses, and a repeat industrial base.",
+        "A larger MRO distributor in the territory just south of yours is preparing for an ownership transition. Around $5M revenue across two warehouses, with a repeat industrial base.",
         "For a neighboring operator this is ambitious but not impossible; sellers in transitions like this sometimes prefer a known local buyer with the right structure.",
         "If that is a conversation worth having, I can share details under an anonymous profile.",
       ],
@@ -305,7 +305,7 @@ export const demoBuyers: DemoBuyer[] = [
     emailDraft: {
       subject: "Platform-sized fundamentals, smaller check",
       body: [
-        "A Pacific Northwest MRO distributor is preparing for a full owner exit: roughly $5M revenue, $1M+ EBITDA, 70% repeat accounts, and a management-ready team.",
+        "A Pacific Northwest MRO distributor is preparing for a full owner exit: roughly $5M revenue and $1M+ EBITDA, with strong repeat accounts and a management-ready team.",
         "It sits below your published range, so this is only relevant if a smaller platform seed in distribution is ever interesting.",
         "If so, I can share an anonymous summary.",
       ],

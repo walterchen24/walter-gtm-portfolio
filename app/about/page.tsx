@@ -20,9 +20,9 @@ const BUILDING_PRINCIPLES = [
   },
   {
     title: "Preserve consequential judgment",
-    body: "The buyer pipeline hard-stops for a human at every decision with real consequences, and the prototype on this site has no send button by design. A recommendation is not authorization.",
-    linkText: "Try the prototype",
-    href: "/prototype",
+    body: "The buyer pipeline hard-stops for a human at every decision with real consequences, and the demo on this site has no send button by design. A recommendation is not authorization.",
+    linkText: "Try the demo",
+    href: "/demo",
   },
   {
     title: "Turn incidents into system improvements",

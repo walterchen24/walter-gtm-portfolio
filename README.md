@@ -1,28 +1,32 @@
 # walterchen.vercel.app
 
 Portfolio site for Walter Chen: three case studies of AI-assisted GTM systems
-work, and an interactive miniature of the strategic buyer pipeline running on
+work, and an interactive demo of the strategic buyer pipeline running on
 synthetic data with stubbed connections.
 
 ## Stack
 
 - Next.js (App Router) + TypeScript
 - Tailwind CSS v4 (design tokens in `app/globals.css`)
-- Static local data only: no database, no auth, no analytics, no API keys
+- Static local data, no database, no auth, no analytics
+- One optional server route (`/api/draft`) that rewrites demo drafts with a
+  small model; requires `ANTHROPIC_API_KEY` and degrades to seeded drafts
+  without it
 - Vitest + React Testing Library
 
 ## Structure
 
 - `content/projects/` - case-study content as typed data (`lib/types.ts`)
-- `data/prototype/` - seeded fixtures for the prototype (all fictional)
-- `components/` - site chrome, case-study kit, diagrams, prototype flow
-- `lib/sb-demo-score.ts` - the prototype's pure scoring function
-- `docs/prototype-architecture.md` - how the prototype works and why it is
-  deterministic
+- `data/demo/` - seeded demo fixtures (all fictional)
+- `components/` - site chrome, case-study kit, diagrams, demo flow
+- `lib/sb-demo-score.ts` - the demo's pure scoring function
+- `lib/draft-guardrails.ts` - anti-slop rules shared by the UI, the rewrite
+  route, and tests
+- `docs/demo-architecture.md` - how the demo works
 
 ## Fictional data statement
 
-Every company, person, figure, and domain in the prototype is fictional.
+Every company, person, figure, and domain in the demo is fictional.
 The case studies describe real systems in sanitized, architecture-level terms;
 they contain no client names, contact data, or proprietary operational detail.
 

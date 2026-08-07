@@ -19,10 +19,10 @@ export default function SiteHeader() {
             </li>
             <li>
               <Link
-                href="/prototype"
+                href="/demo"
                 className="transition-colors hover:text-accent hover:underline hover:underline-offset-4"
               >
-                Prototype
+                Demo
               </Link>
             </li>
             <li>

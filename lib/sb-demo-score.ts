@@ -1,6 +1,6 @@
 // Pure scoring logic for the strategic-buyer-pipeline demo. No React, no
 // side effects: the same weights always produce the same ranking.
-import { type CategoryId, type DemoBuyer, scoringCategories } from "@/data/prototype/sb-demo";
+import { type CategoryId, type DemoBuyer, scoringCategories } from "@/data/demo/sb-demo";
 
 export type Weights = Record<CategoryId, number>;
 

@@ -1,6 +1,6 @@
 import Tag from "@/components/ui/Tag";
-import CopyButton from "@/components/ui/CopyButton";
-import { scoringCategories, type DemoBuyer } from "@/data/prototype/sb-demo";
+import DraftEditor, { type DraftState } from "@/components/demo/DraftEditor";
+import { scoringCategories, type DemoBuyer } from "@/data/demo/sb-demo";
 import { tierFor, weightedScore, type Tier, type Weights } from "@/lib/sb-demo-score";
 
 const SECTION_LABEL_CLASS = "text-xs font-medium uppercase tracking-wide text-ink-muted";
@@ -16,20 +16,26 @@ const TIER_GLYPH: Record<Tier, string> = {
   "Tier 3": "○", // outline
 };
 
-function draftText(buyer: DemoBuyer): string {
-  return `Subject: ${buyer.emailDraft.subject}\n\n${buyer.emailDraft.body.join("\n\n")}`;
-}
-
 type BuyerRowProps = {
   buyer: DemoBuyer;
   rank: number;
   weights: Weights;
   isExpanded: boolean;
   onToggle: () => void;
+  draft: DraftState;
+  onDraftChange: (next: DraftState) => void;
 };
 
 /** One buyer in the ranked list: a collapsed summary row, expandable to full analysis and the outreach draft. */
-export default function BuyerRow({ buyer, rank, weights, isExpanded, onToggle }: BuyerRowProps) {
+export default function BuyerRow({
+  buyer,
+  rank,
+  weights,
+  isExpanded,
+  onToggle,
+  draft,
+  onDraftChange,
+}: BuyerRowProps) {
   const score = weightedScore(buyer, weights);
   const tier = tierFor(score);
   const headingId = `buyer-${buyer.id}-heading`;
@@ -97,7 +103,7 @@ export default function BuyerRow({ buyer, rank, weights, isExpanded, onToggle }:
                     <div className="flex items-baseline justify-between gap-3">
                       <span className="text-sm text-ink">
                         {CATEGORY_LABELS[categoryScore.category]}{" "}
-                        <span className="text-ink-muted">&middot; weight {weight}</span>
+                        <span className="text-ink-muted">&middot; weight {weight}%</span>
                       </span>
                       <span className="shrink-0 text-sm font-medium tabular-nums text-ink">
                         {categoryScore.score}/10
@@ -116,27 +122,7 @@ export default function BuyerRow({ buyer, rank, weights, isExpanded, onToggle }:
             </ul>
           </div>
 
-          <div className="space-y-3">
-            <h4 className={SECTION_LABEL_CLASS}>Drafted outreach</h4>
-            <p className="text-sm text-ink-muted">
-              Anonymized by design: the draft never names the seller. Nothing sends from this
-              demo.
-            </p>
-            <div className="rounded border border-line p-4">
-              <p className="font-medium text-ink">
-                <span className="text-ink-muted">Subject: </span>
-                {buyer.emailDraft.subject}
-              </p>
-              <div className="mt-3 space-y-3">
-                {buyer.emailDraft.body.map((paragraph) => (
-                  <p key={paragraph} className="text-sm text-ink">
-                    {paragraph}
-                  </p>
-                ))}
-              </div>
-            </div>
-            <CopyButton idleLabel="Copy draft" getText={() => draftText(buyer)} />
-          </div>
+          <DraftEditor buyer={buyer} draft={draft} onChange={onDraftChange} />
         </div>
       )}
     </div>

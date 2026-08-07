@@ -1,4 +1,4 @@
-import type { DemoListing } from "@/data/prototype/sb-demo";
+import type { DemoListing } from "@/data/demo/sb-demo";
 
 const METRIC_LABEL_CLASS = "text-xs font-medium uppercase tracking-wide text-ink-muted";
 const METRIC_VALUE_CLASS = "mt-1 font-medium tabular-nums text-ink";

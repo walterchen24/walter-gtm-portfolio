@@ -1,5 +1,5 @@
-// Shared content and prototype types. Case-study content in content/projects/
-// and prototype fixtures in data/prototype/ must satisfy these shapes so a
+// Shared content and demo types. Case-study content in content/projects/
+// and demo fixtures in data/demo/ must satisfy these shapes so a
 // missing section is a compile error, not a rendering surprise.
 
 export type Maturity =
