@@ -1,8 +1,8 @@
 # walterchen.vercel.app
 
 Portfolio site for Walter Chen: three case studies of AI-assisted GTM systems
-work, and an interactive prototype of a signal-to-hypothesis workflow for a
-fictional consulting firm.
+work, and an interactive miniature of the strategic buyer pipeline running on
+synthetic data with stubbed connections.
 
 ## Stack
 
@@ -16,13 +16,13 @@ fictional consulting firm.
 - `content/projects/` - case-study content as typed data (`lib/types.ts`)
 - `data/prototype/` - seeded fixtures for the prototype (all fictional)
 - `components/` - site chrome, case-study kit, diagrams, prototype flow
-- `lib/prototype-reducer.ts` - the prototype's pure state machine
+- `lib/sb-demo-score.ts` - the prototype's pure scoring function
 - `docs/prototype-architecture.md` - how the prototype works and why it is
   deterministic
 
 ## Fictional data statement
 
-Every organization, person, signal, and record in the prototype is fictional.
+Every company, person, figure, and domain in the prototype is fictional.
 The case studies describe real systems in sanitized, architecture-level terms;
 they contain no client names, contact data, or proprietary operational detail.
 

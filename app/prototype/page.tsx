@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import PrototypeFlow from "@/components/prototype/PrototypeFlow";
+import SBDemo from "@/components/prototype/SBDemo";
 
 export const metadata: Metadata = {
   title: "Prototype",
@@ -7,20 +7,20 @@ export const metadata: Metadata = {
 
 export default function PrototypePage() {
   return (
-    <div className="mx-auto max-w-5xl px-6 py-24">
-      <h1 className="font-serif text-4xl text-ink">Signal to hypothesis</h1>
-      <p className="mt-4 max-w-2xl text-ink-muted">
-        A working prototype of a relationship-led growth motion for a fictional consulting
-        firm. It turns fragmented public and first-party signals into an opportunity
-        hypothesis a partner can inspect, edit, approve, or defer. Every organization and
-        person in it is fictional.
+    <div className="mx-auto max-w-3xl px-6 py-24">
+      <h1 className="font-serif text-4xl text-ink">The buyer pipeline, in miniature</h1>
+      <p className="mt-4 text-ink-muted">
+        A working demo of the strategic buyer pipeline from the flagship case study, running on
+        synthetic data with stubbed connections. Every company, person, and figure is fictional,
+        and nothing loads from a network.
       </p>
-      <p className="mt-4 max-w-2xl text-ink-muted">
-        The point it makes: reasoning should be inspectable, uncertainty should be visible,
-        and a recommendation is not authorization.
+      <p className="mt-4 text-ink-muted">
+        Start with the listing, adjust how buyers are scored, and open any buyer to see the
+        analysis and the outreach draft. The scoring is deterministic: same weights, same list,
+        every time.
       </p>
       <div className="mt-12">
-        <PrototypeFlow />
+        <SBDemo />
       </div>
     </div>
   );

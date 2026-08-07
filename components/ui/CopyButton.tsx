@@ -10,7 +10,7 @@ type CopyButtonProps = {
 type Status = "idle" | "copied" | "error";
 
 const RESET_DELAY_MS = 2000;
-const SUCCESS_ANNOUNCEMENT = "Brief copied to clipboard";
+const SUCCESS_ANNOUNCEMENT = "Copied to clipboard";
 const FAILURE_MESSAGE = "Copy failed. Select the text manually.";
 
 export default function CopyButton({ getText, idleLabel = "Copy" }: CopyButtonProps) {

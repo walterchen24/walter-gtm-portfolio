@@ -7,16 +7,14 @@ import * as strategicBuyerSystem from "../content/projects/strategic-buyer-syste
 import * as inboundAutomationService from "../content/projects/inbound-automation-service";
 import * as contextLayer from "../content/projects/context-layer";
 import * as projectsIndex from "../content/projects/index";
-import * as prototypeAccounts from "../data/prototype/accounts";
-import * as prototypeDemoScript from "../data/prototype/demo-script";
+import * as sbDemo from "../data/prototype/sb-demo";
 
 const modules: Record<string, unknown> = {
   "content/projects/strategic-buyer-system": strategicBuyerSystem,
   "content/projects/inbound-automation-service": inboundAutomationService,
   "content/projects/context-layer": contextLayer,
   "content/projects/index": projectsIndex,
-  "data/prototype/accounts": prototypeAccounts,
-  "data/prototype/demo-script": prototypeDemoScript,
+  "data/prototype/sb-demo": sbDemo,
 };
 
 // JSON.stringify already drops function-valued properties (e.g. index.ts's

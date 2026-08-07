@@ -1,59 +1,50 @@
 # Prototype architecture
 
-The `/prototype` route hosts "Signal to hypothesis," an interactive demo of a
-relationship-led growth motion for a fictional consulting firm. This note
-explains how it works and the decisions behind it.
+The `/prototype` route hosts a miniature, interactive version of the strategic
+buyer pipeline described in the flagship case study. This note explains how it
+works and the decisions behind it.
 
-## All data is fictional
+## All data is synthetic
 
-Every organization, person, signal, and event in the prototype is invented.
-The fixtures live in `data/prototype/accounts.ts` and describe no real company
-or person. Source labels like "Company newsroom" and "Public job listings" are
-category labels, not links; the prototype never cites a real publication.
+Every company, person, figure, and domain in the demo is fictional. The
+fixtures live in `data/prototype/sb-demo.ts`, company domains use the reserved
+`.example` TLD, and nothing describes a real business, deal, or contact. A
+unit test enforces that the outreach drafts never name the fictional seller,
+mirroring the real pipeline's anonymity review.
 
-## Deterministic by design
+## Deterministic and local by design
 
-The prototype uses seeded local fixtures and a pure reducer instead of a live
-model call. That choice is deliberate:
+The demo uses seeded fixtures and a pure scoring function instead of live
+model calls or network requests:
 
-- A public demo should behave identically on every visit, with no API keys,
-  no latency, and no failure modes.
-- The point the prototype makes is about workflow design, not model quality:
-  reasoning should be inspectable, uncertainty should be explicit, and a
-  recommendation is not authorization. Deterministic output makes each of
-  those properties easy to verify.
-- Every hypothesis field traces to visible signal IDs, and counter-signals
-  and unknowns are part of the data model, not an afterthought.
+- Nothing loads from a network, so the page is fast and behaves identically
+  on every visit, with no keys and no failure modes.
+- The scoring is a plain weighted average (`lib/sb-demo-score.ts`): the same
+  weights always produce the same list. That is the point being demonstrated;
+  in the real system, deterministic scripts own scoring while model judgment
+  is confined to research and analysis, upstream of the numbers.
+- Connections that would exist in production, to the CRM, enrichment
+  providers, and the sending platform, are stubs. The demo is read-only and
+  sends nothing.
 
-## State model
+## What the interaction demonstrates
 
-All interaction state lives in a single pure reducer
-(`lib/prototype-reducer.ts`) driven by one client component. The state tracks
-the current step, the selected account, per-account hypothesis edits, and
-per-account decisions (approved, or deferred with a chosen review trigger).
-
-- Hypothesis edits are stored per account and survive switching accounts.
-- The partner brief is reachable only after an explicit approval.
-- "Reset demo" restores the exact initial state.
-- A browser refresh also returns to the initial state: state is in-memory
-  only, which keeps the demo deterministic and is the intended behavior for
-  a public walkthrough.
-
-The guided demo is a scripted sequence of the same reducer actions with
-captions (`data/prototype/demo-script.ts`). It is user-paced with a Continue
-button; nothing advances on a timer.
-
-## No send button
-
-The decision step offers approve, edit, and defer. There is deliberately no
-"send" action and no generated outreach sequence. The prototype demonstrates
-that a system can prepare a decision without taking it: approval marks a
-hypothesis ready for a partner, and the human relationship owner acts on it
-outside the tool.
+- The listing card is the input: a deal's shape, not a form to fill in.
+- The sourcing parameters are an adjustable scoring matrix. Moving a weight
+  re-ranks the buyer list live, which makes the rubric inspectable instead of
+  a single opaque score.
+- Each buyer row expands into the evidence: verification status, the analysis
+  behind the ranking, per-category scores with notes, and a drafted outreach
+  email that deliberately never names the seller.
+- Two candidates appear only as a filtered-out note with reasons, reflecting
+  the real pipeline's existence and identity checks.
+- A closing note states what the demo will not do: no enrichment spend and no
+  sending without the advisor and seller review that production requires.
 
 ## Testing
 
-The reducer's transitions, guards, and reset behavior are unit-tested
-(`tests/prototype-reducer.test.ts`), fixture integrity is asserted
-(`tests/fixtures.test.ts`), and the copy interaction's accessible feedback is
-tested with a mocked clipboard (`tests/copy-button.test.tsx`).
+The scoring function's determinism, bounds, ranking behavior, and tier
+boundaries are unit-tested, fixture integrity is asserted (including the
+anonymity guard on drafts), and a privacy test scans all fixture content for
+forbidden names, contact data, and URLs (`tests/sb-demo.test.ts`,
+`tests/privacy.test.ts`).

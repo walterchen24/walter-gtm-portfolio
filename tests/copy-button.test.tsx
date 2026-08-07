@@ -36,7 +36,7 @@ describe("CopyButton", () => {
 
     expect(writeText).toHaveBeenCalledWith("the brief text");
     expect(button).toHaveTextContent("Copied");
-    expect(screen.getByText("Brief copied to clipboard")).toBeInTheDocument();
+    expect(screen.getByText("Copied to clipboard")).toBeInTheDocument();
     expect(document.activeElement).toBe(button);
 
     await act(async () => {
