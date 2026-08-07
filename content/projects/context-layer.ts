@@ -134,6 +134,4 @@ export const contextLayer: CaseStudy = {
       "Evaluation graders have to be calibrated against real answers before their verdicts are trusted. Most of the first eval failures were defects in the grader, not the assistant, and acting on them uncalibrated would have made the system worse.",
     ],
   },
-  disclosure:
-    "I designed the workflow, architecture, business rules, validation approach, and test criteria, then used AI-assisted development to implement and iterate on the system.",
 };

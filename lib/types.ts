@@ -59,5 +59,4 @@ export type CaseStudy = {
     heading: "What I would improve next" | "What this taught me";
     paragraphs: string[];
   };
-  disclosure: string;
 };

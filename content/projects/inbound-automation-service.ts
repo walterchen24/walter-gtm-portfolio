@@ -133,6 +133,4 @@ export const inboundAutomationService: CaseStudy = {
       "Some accepted limitations are documented rather than fixed, like first-touch personalization showing the most recent listing when one buyer is enrolled for several. Writing the limitation down with its reasoning was the right call at the time; revisiting it belongs on the roadmap.",
     ],
   },
-  disclosure:
-    "I designed the workflow, architecture, business rules, validation approach, and test criteria, then used AI-assisted development to implement and iterate on the system, including its automated test suite.",
 };

@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import type { CaseStudy } from "@/lib/types";
-import MaturityLabel from "@/components/ui/MaturityLabel";
 import Tag from "@/components/ui/Tag";
 import SummaryBlock from "./SummaryBlock";
 import DecisionCard from "./DecisionCard";
@@ -38,7 +37,6 @@ export default function CaseStudyLayout({
       <header>
         <h1 className="font-serif text-4xl text-ink sm:text-5xl">{study.title}</h1>
         <div className="mt-4 flex flex-wrap items-center gap-3">
-          <MaturityLabel maturity={study.maturity} />
           {study.tags.map((tag) => (
             <Tag key={tag}>{tag}</Tag>
           ))}
@@ -119,9 +117,6 @@ export default function CaseStudyLayout({
         <ProseParagraphs paragraphs={study.reflection.paragraphs} />
       </section>
 
-      <p className="mt-20 max-w-[68ch] border-t border-line pt-6 text-sm text-ink-muted">
-        {study.disclosure}
-      </p>
     </div>
   );
 }

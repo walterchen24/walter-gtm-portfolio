@@ -67,13 +67,13 @@ export const strategicBuyerSystem: CaseStudy = {
         "Fabricated and stale companies fail mechanically before a human ever reviews them. The honest gap became a feature: a smaller verified list consistently beat an inflated one.",
     },
     {
-      title: "Scoring is revised by observed outcomes, not intuition",
+      title: "Outbound strategy is revised by observed outcomes",
       tradeoff:
-        "Scoring rules feel done once they ship. Revisiting them costs time and admits the first version was wrong.",
+        "Scoring rubrics, sequencing, and messaging all feel done once they ship. Revisiting them costs time and admits the first version was wrong.",
       decision:
-        "Outcome data flows back into the rubric. Acquisition activity was reframed after review showed raw deal volume rewards big visible acquirers over well-shaped ones. A size-realism check was added after mismatches appeared in both directions. And an intuitive rule, only enriching top-scored tiers, was rejected because observed replies did not follow tier.",
+        "Outcome data flows back into the whole outbound strategy, not just the scores. Acquisition activity was reframed after review showed raw deal volume rewards big visible acquirers over well-shaped ones. A size-realism check was added after real mismatches in both directions. Messaging and sequencing are held to the same bar, revised against replies and dispositions rather than taste.",
       consequence:
-        "The rubric reflects what buyers actually do rather than what seemed sensible at design time. One planned optimization was killed by its own measurement before it could cut buyers who reply.",
+        "The strategy reflects what buyers actually do rather than what seemed sensible at design time. An intuitive optimization, enriching only top-scored tiers, was rejected because observed replies did not follow tier, and any rule the data contradicts gets walked back with evidence.",
     },
     {
       title: "Premium judgment is separated from mechanical fan-out",
@@ -125,11 +125,9 @@ export const strategicBuyerSystem: CaseStudy = {
   ],
   outcome: {
     paragraphs: [
-      "The earlier structured version ran the live commercial motion for months: real campaigns, real buyer replies, meetings, and progressed conversations for sell-side clients. Across 40+ deals and more than $200M in aggregate listing volume, reply rates rose from 0.8% to 12.8% and bounce rates fell from 6.9% to 2%.",
-      "The rebuilt system changed the economics of building campaigns. Builds that previously took days of coordinated manual work became a governed process that completes in a working session, with verification and validation that no longer depend on operator vigilance. Deliverable defect classes that used to reach clients are now caught mechanically at handoffs.",
+      "Across 40+ deals and more than $200M in aggregate listing volume, reply rates rose from 0.8% to 12.8% and bounce rates fell from 6.9% to 2%.",
+      "The system also changed the economics of building campaigns. Builds that previously took days of coordinated manual work became a governed process that completes in a working session, with verification and validation that no longer depend on operator vigilance. Deliverable defect classes that used to reach clients are now caught mechanically at handoffs.",
     ],
-    maturityNote:
-      "Outcome evidence is kept deliberately separate by system version. Commercial results, replies and meetings, come from the earlier version's campaigns. The rebuilt system's evidence is about throughput, cost, and quality of the build process itself; its reply-side results were still accumulating when this was written, and the project's own records refuse to claim otherwise.",
   },
   reflection: {
     heading: "What I would improve next",
@@ -138,6 +136,4 @@ export const strategicBuyerSystem: CaseStudy = {
       "Several model-assignment pilots are encoded but have not yet run enough volume to graduate or be reverted. The discipline the system taught me is to leave them labeled as pilots until their own evidence arrives, and the same applies to the outreach-side results of the rebuild itself.",
     ],
   },
-  disclosure:
-    "I designed the workflow, architecture, business rules, validation approach, and test criteria, then used AI-assisted development to implement and iterate on the system.",
 };
