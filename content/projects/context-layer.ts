@@ -125,7 +125,7 @@ export const contextLayer: CaseStudy = {
     ],
   },
   reflection: {
-    heading: "What this taught me",
+    heading: "Key learnings",
     paragraphs: [
       "Append-only storage moves the cost of a bad ingest forward in time. Two frozen records taught that everything must be re-derivable from preserved raw evidence, and the settle-window and skip-not-insert rules followed directly from that incident.",
       "Trust is a data property before it is a model property. A system is only as honest as its ability to distinguish not in the data from never looked, and that distinction has to be designed into the schema and the serving contract, not patched on later.",

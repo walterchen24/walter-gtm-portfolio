@@ -55,7 +55,7 @@ export type CaseStudy = {
     paragraphs: string[];
   };
   reflection: {
-    heading: "What I would improve next" | "What this taught me";
+    heading: "What I would improve next" | "Key learnings";
     paragraphs: string[];
   };
 };
