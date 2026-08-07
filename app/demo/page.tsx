@@ -15,8 +15,7 @@ export default function DemoPage() {
       </p>
       <p className="mt-4 text-ink-muted">
         Adjust how buyers are scored, open any buyer for the analysis, and edit or rewrite the
-        outreach drafts. Drafts are held to the same anti-slop guardrails the production pipeline
-        enforces. Nothing sends from this demo.
+        outreach drafts.
       </p>
       <div className="mt-12">
         <SBDemo />
