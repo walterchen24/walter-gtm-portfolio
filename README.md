@@ -23,6 +23,7 @@ synthetic data with stubbed connections.
 - `lib/draft-guardrails.ts` - anti-slop rules shared by the UI, the rewrite
   route, and tests
 - `docs/demo-architecture.md` - how the demo works
+- `docs/decisions/` - engineering decision records for this codebase
 
 ## Fictional data statement
 
@@ -53,3 +54,11 @@ environment variables.
 
 The site deploys to Vercel with framework auto-detection and no custom
 configuration.
+
+## Related
+
+A credential-free demonstration of the production buyer pipeline's
+architecture (contract-shaped stages, deterministic merging and scoring, and
+an enforced human approval gate) lives at
+[strategic-buyer-agent-demo](https://github.com/walterchen24/strategic-buyer-agent-demo).
+It uses fictional companies and reserved `.example` domains throughout.
