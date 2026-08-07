@@ -40,13 +40,13 @@ export const strategicBuyerSystem: CaseStudy = {
   },
   keyDecisions: [
     {
-      title: "Client review happens before paid enrichment",
+      title: "Human review is concentrated where judgment is highest-leverage",
       tradeoff:
-        "Enriching contacts immediately after scoring makes a campaign feel faster. But sellers exclude buyers for reasons no model can see, like a competitor they refuse to talk to, and enrichment spend on an excluded buyer is pure waste.",
+        "Every stage could justify a human checkpoint, and early versions leaned that way. But checkpoints everywhere dilute attention, slow every campaign, and train people to rubber-stamp. Automating everything instead is fast, but lets mistakes compound into client-facing sends.",
       decision:
-        "The client-facing deliverable moved ahead of enrichment. Sellers review the buyer list and mark exclusions before any contact resolution is paid for.",
+        "Review gates exist only where domain expertise changes the outcome: the advisor rules on the scored buyer list, and the seller reviews exclusions before outreach. Standardized manual work, parsing, verification checks, score computation, state handling, and sequencing mechanics, is aggressively automated with validators at every handoff.",
       consequence:
-        "Enrichment spend only goes to approved buyers. It also clarified that the internal approval gate and the client review are different audiences making different decisions, and a buyer can pass one and fail the other.",
+        "Advisors spend minutes per campaign on the decisions only they can make instead of hours on mechanical review. Each gate protects a real boundary, and their placement does work too: the seller's review lands before paid enrichment, so spend only follows approval.",
     },
     {
       title: "A recommendation is not authorization",
