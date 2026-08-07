@@ -2,7 +2,7 @@ import type { CaseStudy } from "@/lib/types";
 
 export const strategicBuyerSystem: CaseStudy = {
   slug: "strategic-buyer-system",
-  title: "Strategic Buyer System",
+  title: "Strategic Buyer Outbound Pipeline",
   cardProblem:
     "Sell-side deals needed qualified strategic acquirers, but buyer research was manual, inconsistent, and impossible to run the same way twice.",
   cardSystem:
@@ -125,7 +125,7 @@ export const strategicBuyerSystem: CaseStudy = {
   ],
   outcome: {
     paragraphs: [
-      "The earlier structured version ran the live commercial motion for months: real campaigns, real buyer replies, meetings, and progressed conversations for sell-side clients.",
+      "The earlier structured version ran the live commercial motion for months: real campaigns, real buyer replies, meetings, and progressed conversations for sell-side clients. Across 40+ deals and more than $200M in aggregate listing volume, reply rates rose from 0.8% to 12.8% and bounce rates fell from 6.9% to 2%.",
       "The rebuilt system changed the economics of building campaigns. Builds that previously took days of coordinated manual work became a governed process that completes in a working session, with verification and validation that no longer depend on operator vigilance. Deliverable defect classes that used to reach clients are now caught mechanically at handoffs.",
     ],
     maturityNote:

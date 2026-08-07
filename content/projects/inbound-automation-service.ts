@@ -121,7 +121,7 @@ export const inboundAutomationService: CaseStudy = {
   ],
   outcome: {
     paragraphs: [
-      "The service runs the inbound buyer flow in production. Failures that used to vanish now have owners: every skipped lead has a logged reason, every exception has a ticket, and every retry is safe to repeat.",
+      "The service runs the inbound buyer flow in production, processing 500+ leads per month and saving the team 15+ hours of manual work every week. Failures that used to vanish now have owners: every skipped lead has a logged reason, every exception has a ticket, and every retry is safe to repeat.",
       "The rebuild also unlocked logic the old tools could not express. Per-listing cleanup now finishes exactly the right outreach when a deal leaves the market, which mattered because buyers routinely inquire about several listings at once.",
     ],
   },

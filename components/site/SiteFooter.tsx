@@ -1,7 +1,7 @@
 export default function SiteFooter() {
   return (
     <footer className="border-t border-line bg-paper">
-      <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-6 py-6 text-sm text-ink-muted sm:flex-row">
+      <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-6 py-4 text-sm text-ink-muted sm:flex-row">
         <div className="flex items-center gap-6">
           <a
             href="mailto:walterchen15@gmail.com"
